@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Read Status</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Students Who Read This Notice</h2>
+
+    {% if reads %}
+        <ul>
+        {% for r in reads %}
+            <li>{{ r[0] }} — {{ r[1] }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No student has read this notice yet.</p>
+    {% endif %}
+
+    <a href="/faculty">Back</a>
+</body>
+</html>

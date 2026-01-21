@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <div class="nav">
+    <div><strong>College Notice System</strong></div>
+    <div>
+        <a href="/faculty">Faculty</a>
+        <a href="/student">Student</a>
+        <a href="/logout">Logout</a>
+    </div>
+    </div>
+
+    <h1>Faculty Dashboard</h1>
+    <p>Welcome, {{ session.name }}</p>
+
+    <a href="/create_post">➕ Create New Notice</a>
+
+    <hr>
+
+    <h2>Your Notices</h2>
+
+    {% if posts %}
+        <ul>
+        {% for post in posts %}
+            <li>
+                <strong>{{ post[1] }}</strong><br>
+                <small>{{ post[2] }}</small><br>
+                <a href="/view_reads/{{ post[0] }}">View Read Status</a>
+            </li>
+            <br>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No notices posted yet.</p>
+    {% endif %}
+    </div>
+</body>
+</html>

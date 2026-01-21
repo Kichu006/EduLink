@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- NAV BAR -->
+    <div class="nav">
+        <div><strong>College Notice System</strong></div>
+        <div>
+            <a href="/student">Student</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <h1>Student Dashboard</h1>
+    <p>Welcome, {{ session.name }}</p>
+
+    <hr>
+
+    <h2>Notices</h2>
+
+    {% if posts %}
+        {% for post in posts %}
+            <div style="border:1px solid #ccc; padding:15px; margin-bottom:15px; border-radius:8px;">
+                
+                <h3>{{ post[1] }}</h3>
+                <p>{{ post[2] }}</p>
+                <small>Posted on: {{ post[3] }}</small>
+                <br><br>
+
+                {% if post[4] == 0 %}
+                    <a href="/mark_read/{{ post[0] }}">📖 Mark as Read</a>
+                {% else %}
+                    <strong style="color:green;">✔ Read</strong>
+                {% endif %}
+
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No notices available.</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Notice</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+    <div class="nav">
+    <div><strong>College Notice System</strong></div>
+    <div>
+        <a href="/faculty">Faculty</a>
+        <a href="/student">Student</a>
+        <a href="/logout">Logout</a>
+    </div>
+    </div>
+    <h2>Create Notice</h2>
+    <form method="POST">
+        Title:<br>
+        <input type="text" name="title" required><br><br>
+        Content:<br>
+        <textarea name="content" required></textarea><br><br>
+        <input type="submit" value="Post">
+    </form>
+    </div>
+</body>
+</html>
